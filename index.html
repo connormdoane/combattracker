@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D 5e Initiative Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Initiative Tracker</h1>
+
+    <div class="main-content">
+        <div class="section section-add">
+            <h2>Add Combatant</h2>
+            <div class="type-toggle">
+                <button class="player-btn active" onclick="setType('player')">Player</button>
+                <button class="monster-btn" onclick="setType('monster')">Monster</button>
+            </div>
+            <div class="input-row">
+                <input type="text" id="name-input" placeholder="Name" onkeypress="handleKeyPress(event)">
+                <input type="number" id="initiative-input" placeholder="Init" onkeypress="handleKeyPress(event)">
+                <button class="btn-add" onclick="addCombatant()">Add</button>
+            </div>
+        </div>
+
+        <div class="section section-order">
+            <h2>Initiative Order</h2>
+            <div id="combat-info" class="combat-info" style="display: none;">
+                <div id="round-display" class="round-display"></div>
+                <div id="timer-display" class="timer-display"></div>
+            </div>
+            <ul id="combatant-list" class="combatant-list">
+                <li class="empty-state">No combatants added yet</li>
+            </ul>
+            <button id="start-btn" class="btn-start" onclick="startCombat()" style="display: none;">Start Combat</button>
+            <div id="combat-controls" class="combat-controls" style="display: none;">
+                <button class="btn-undo" onclick="undoTurn()">Undo</button>
+                <button class="btn-next" onclick="nextTurn()">Next Turn</button>
+                <button class="btn-end" onclick="endCombat()">End Combat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tie-breaker Modal -->
+    <div id="tie-modal" class="modal-overlay">
+        <div class="modal">
+            <h3>Initiative Tie!</h3>
+            <p id="tie-message">Who should go first?</p>
+            <div id="tie-options" class="tie-options"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
